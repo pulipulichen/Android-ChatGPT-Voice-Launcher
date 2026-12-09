@@ -44,6 +44,21 @@ Install on a connected device:
 
     adb install -r app/build/outputs/apk/debug/app-debug.apk
 
+### Build a signed release locally
+
+The release build uses these environment variables:
+
+- `SIGNING_KEYSTORE_FILE`: path to the JKS keystore
+- `SIGNING_STORE_PASSWORD`: keystore password
+- `SIGNING_KEY_PASSWORD`: private-key password
+- `SIGNING_KEY_ALIAS`: key alias
+
+Then run:
+
+    ./gradlew assembleRelease
+
+Without these variables, the release variant is left unsigned. The debug build always uses Android's normal debug signing and does not depend on the release keystore.
+
 ## Launch intents
 
 Use the custom action from an automation app:
@@ -78,10 +93,21 @@ Selecting this app as the system digital assistant does not create an always-lis
 
 No microphone permission is declared because this app never records audio. Audio capture and microphone permission prompts are handled by the official ChatGPT app.
 
-## Continuous integration and downloads
+## Continuous integration and releases
 
-GitHub Actions builds the debug APK and runs unit tests and lint on pushes to main, pull requests, and manual workflow dispatches.
+GitHub Actions runs unit tests, assembles the debug APK, and runs Android lint on pushes to main, pull requests, and manual workflow dispatches.
 
-Successful builds running against main publish the APK as a GitHub Pre-release. Each run gets a unique `build-<run-number>` tag. Pull request builds only run verification and do not upload Actions artifacts.
+For trusted branch and version-tag builds, the workflow can decode the repository signing secret and produce a signed Release APK. Pushes to main publish signed build pre-releases; tags matching `v*` publish versioned GitHub Releases. Pull-request builds never receive release-signing secrets.
+
+Configure these repository Actions secrets to enable CI signing:
+
+- `SIGNING_KEYSTORE_BASE64`: base64-encoded JKS keystore
+- `SIGNING_STORE_PASSWORD`: keystore password
+- `SIGNING_KEY_PASSWORD`: private-key password
+- `SIGNING_KEY_ALIAS`: key alias
+
+The keystore and signing properties must never be committed to this repository. If signing secrets are not configured, CI still runs tests and lint but deliberately skips release publication rather than publishing an unsigned APK.
+
+All distributable APKs are published as GitHub Release assets; the workflow does not retain APKs as Actions artifacts.
 
 Download the APK from [GitHub Releases](https://github.com/pulipulichen/Android-ChatGPT-Voice-Launcher/releases).

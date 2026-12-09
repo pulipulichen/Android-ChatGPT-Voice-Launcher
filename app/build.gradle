@@ -2,6 +2,14 @@ plugins {
     id "com.android.application"
 }
 
+def signingEnvironment = System.getenv()
+def hasReleaseSigning = [
+    "SIGNING_KEYSTORE_FILE",
+    "SIGNING_STORE_PASSWORD",
+    "SIGNING_KEY_PASSWORD",
+    "SIGNING_KEY_ALIAS"
+].every { name -> signingEnvironment[name]?.trim() }
+
 android {
     namespace "tw.ericstar.chatgptvoicelauncher"
     compileSdk 35
@@ -19,11 +27,26 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
+    if (hasReleaseSigning) {
+        signingConfigs {
+            release {
+                storeFile file(signingEnvironment["SIGNING_KEYSTORE_FILE"])
+                storePassword signingEnvironment["SIGNING_STORE_PASSWORD"]
+                keyAlias signingEnvironment["SIGNING_KEY_ALIAS"]
+                keyPassword signingEnvironment["SIGNING_KEY_PASSWORD"]
+            }
+        }
+    }
+
     buildTypes {
         debug {
+            // Debug signing remains independent from the release keystore.
         }
 
         release {
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
