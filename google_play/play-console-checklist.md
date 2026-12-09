@@ -48,11 +48,11 @@
 - [ ] Choose distribution countries/regions and paid price.
 - [ ] Submit for review; Google approval is not guaranteed by completing this checklist.
 
-## 6. First release metadata
+## 6. Next release metadata
 
-- Version name: `1.0.0`
-- Version code: `1`
-- GitHub tag: `v1.0.0`
-- GitHub Release title: `Voice Mode Launcher v1.0.0`
+- Version name: `1.0.1`
+- Version code: `2`
+- GitHub tag: `v1.0.1`
+- GitHub Release title: `Voice Mode Launcher v1.0.1`
 - GitHub public assets: signed release APK, signed AAB for Play Console, and SHA-256 checksums.
 - Play Console upload: signed AAB.
