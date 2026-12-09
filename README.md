@@ -78,6 +78,10 @@ Selecting this app as the system digital assistant does not create an always-lis
 
 No microphone permission is declared because this app never records audio. Audio capture and microphone permission prompts are handled by the official ChatGPT app.
 
-## Continuous integration
+## Continuous integration and downloads
 
 GitHub Actions builds the debug APK and runs unit tests and lint on pushes to main, pull requests, and manual workflow dispatches.
+
+Successful builds running against main publish the APK as a GitHub Pre-release. Each run gets a unique `build-<run-number>` tag. Pull request builds only run verification and do not upload Actions artifacts.
+
+Download the APK from [GitHub Releases](https://github.com/pulipulichen/Android-ChatGPT-Voice-Launcher/releases).
