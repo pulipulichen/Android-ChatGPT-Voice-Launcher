@@ -33,9 +33,9 @@ This folder contains the proposed Google Play listing, Data safety guidance, rev
 
 ## Release blockers and decisions
 
-1. **Target API:** the source must target API 36 for a new Google Play app submission after 2026-08-31. The build configuration is being updated accordingly.
+1. **Target API:** the source must target API 36 for a new Google Play app submission after 2026-08-31. The build configuration now targets API 36 and was verified on CT 21221 with unit tests and lint.
 2. **Brand-safe title:** OpenAI's brand guidance restricts model/product names in app titles and Google Play prohibits misleading affiliation. `Voice Mode Launcher` is the recommended neutral title. The app's current launcher label still says `ChatGPT Voice Launcher`; align it before production after confirming the final title.
-3. **Privacy policy:** the app-specific English and Traditional Chinese policy is published in `pulipulichen/Android-APP-Privacy-Policies`. The explicit `index.html` URL has been verified publicly. The same URL is being added to the app's home screen.
+3. **Privacy policy:** the app-specific English and Traditional Chinese policy is published in `pulipulichen/Android-APP-Privacy-Policies`. The explicit `index.html` URL has been verified publicly. The app's home screen now includes a clickable link to the same URL.
 4. **Store screenshots:** the icon and feature graphic are prepared. At least two genuine phone screenshots are still required; capture them from the actual release build. Do not fabricate screenshots or use a mock-up as an app screenshot.
 5. **Signing and AAB:** GitHub issue [#1](https://github.com/pulipulichen/Android-ChatGPT-Voice-Launcher/issues/1) tracks the production keystore and signed APK. A signed Android App Bundle (AAB) is also required for Play Console. Keep the Play app-signing key and the GitHub-distributed APK signing identity compatible if users are expected to update across both distribution channels.
 6. **Price and regions:** the app is intended to be paid, but the exact price and distribution countries/regions remain undecided. Set the app as paid when creating it; decide the price before first publication.
