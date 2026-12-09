@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ChatGPT Voice Launcher</string>
+    <string name="assistant_name">ChatGPT Voice Launcher</string>
+    <string name="home_title">直接開啟 ChatGPT 語音</string>
+    <string name="home_description">這個 App 只負責接收 Android Intent，並將你帶到官方 ChatGPT App 的語音模式。</string>
+    <string name="open_voice_button">開啟 ChatGPT 語音</string>
+    <string name="default_assistant_button">設定為預設數位助理</string>
+    <string name="ready_status">準備就緒。點擊上方按鈕即可開啟。</string>
+    <string name="chatgpt_missing">無法開啟 ChatGPT。請先安裝官方 ChatGPT App，並確認已登入。</string>
+    <string name="assistant_setup_hint">設定路徑：設定 → 應用程式 → 預設應用程式 → 數位助理應用程式 → ChatGPT Voice Launcher。</string>
+    <string name="privacy_note">本 App 不會自行收音、不需要麥克風權限，也不使用 Accessibility。語音與麥克風由官方 ChatGPT App 處理。</string>
+    <string name="wake_word_note">此版本是 Intent 轉接器，不包含常駐喚醒詞。</string>
+</resources>
