@@ -2,7 +2,7 @@
 
 ## Prepared assets
 
-- `app-icon-512.png` — 512 × 512 RGBA PNG (14 KB), within Google's 1 MB limit. Alt text: “A white speech bubble containing a microphone and broadcast waves on a teal background.”
+- `app-icon-512.png` — 512 × 512 RGBA PNG (4 KB), within Google's 1 MB limit. Alt text: “A white speech bubble containing a microphone and broadcast waves on a teal background.”
 - `../../assets/google_play_feature_cover.png` — existing 1024 × 500 RGB PNG with no transparency. Alt text: “Voice Launch Assistant; a phone and speech icon illustrate one-tap access to voice chat.” The current headline is “Voice Launch Assistant”; align it with the final approved Play listing title before publication.
 
 The artwork uses an original microphone/speech-bubble motif and does not use the OpenAI logo, ChatGPT logo, or third-party brand artwork. The source icon at `../../assets/icon.png` is 1226 × 1229 and is not itself a Play Console upload asset; use the prepared 512 × 512 file instead.
