@@ -3,6 +3,7 @@ package tw.ericstar.chatgptvoicelauncher;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
@@ -86,6 +87,15 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void openPrivacyPolicy() {
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.privacy_policy_url)));
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException exception) {
+            // No browser is available to open the public policy page.
+        }
+    }
+
     private void showHome(String statusMessage) {
         ScrollView scrollView = new ScrollView(this);
         LinearLayout content = new LinearLayout(this);
@@ -151,6 +161,16 @@ public class MainActivity extends Activity {
         privacy.setTextSize(13);
         privacy.setGravity(Gravity.CENTER);
         add(content, privacy, 0, 24);
+
+        TextView privacyLink = new TextView(this);
+        privacyLink.setText(R.string.privacy_policy_link);
+        privacyLink.setTextColor(getColor(R.color.accent));
+        privacyLink.setTextSize(13);
+        privacyLink.setGravity(Gravity.CENTER);
+        privacyLink.setPaintFlags(privacyLink.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
+        privacyLink.setClickable(true);
+        privacyLink.setOnClickListener(view -> openPrivacyPolicy());
+        add(content, privacyLink, 0, 10);
 
         TextView wakeWord = new TextView(this);
         wakeWord.setText(R.string.wake_word_note);
