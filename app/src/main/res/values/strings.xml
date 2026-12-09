@@ -11,5 +11,7 @@
     <string name="chatgpt_missing">無法開啟 ChatGPT。請先安裝官方 ChatGPT App，並確認已登入。</string>
     <string name="assistant_setup_hint">設定路徑：設定 → 應用程式 → 預設應用程式 → 數位助理應用程式 → ChatGPT Voice Launcher。</string>
     <string name="privacy_note">本 App 不會自行收音、不需要麥克風權限，也不使用 Accessibility。語音與麥克風由官方 ChatGPT App 處理。</string>
+    <string name="privacy_policy_link">隱私權政策</string>
+    <string name="privacy_policy_url">https://pulipulichen.github.io/Android-APP-Privacy-Policies/tw.ericstar.chatgptvoicelauncher/index.html</string>
     <string name="wake_word_note">此版本是 Intent 轉接器，不包含常駐喚醒詞。</string>
 </resources>
