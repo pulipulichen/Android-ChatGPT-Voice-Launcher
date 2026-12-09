@@ -2,7 +2,7 @@
 
 This folder contains the proposed Google Play listing, Data safety guidance, review notes, graphic assets, and the GitHub Release description for the first public version.
 
-**Status: prepared as a draft; not submitted to Google Play.** The production signing flow and the remaining Play Console declarations must be completed before publication.
+**Status: prepared as a draft; not submitted to Google Play.** The production signing flow, final listing title/artwork alignment, genuine phone screenshots, and remaining Play Console declarations must be completed before publication.
 
 ## App identity
 
@@ -27,6 +27,7 @@ This folder contains the proposed Google Play listing, Data safety guidance, rev
 
 - [Traditional Chinese store listing](store-listing.zh-TW.md)
 - [Data safety declaration and source evidence](data-safety.md)
+- [Google Android Play Policy Insights report](play-policy-insights-report.md)
 - [Play Console submission checklist](play-console-checklist.md)
 - [GitHub Release v1.0.0 description](github-release-v1.0.0.md)
 - [Graphic assets and screenshot requirements](assets/README.md)
