@@ -16,7 +16,7 @@
 - [ ] Category: Tools.
 - [ ] Add the app icon: `assets/app-icon-512.png` (512 × 512 RGBA PNG, 4 KB; within the 1 MB limit).
 - [ ] Add the feature graphic: `../assets/google_play_feature_cover.png` (1024 × 500 RGB PNG, no alpha); update its headline to match the final listing title.
-- [ ] Capture at least two genuine phone screenshots from the release build. Prefer four portrait screenshots at 1080 × 1920 or higher for stronger listing presentation. Do not create mock screenshots or depict features that do not exist.
+- [ ] Capture at least two genuine screenshots across the supported device types from the release build. For stronger phone listing eligibility, provide four portrait screenshots at 1080 × 1920 or higher (9:16), or four landscape screenshots at 1920 × 1080 or higher (16:9). If tablet distribution is enabled, add at least four tablet screenshots. Do not create mock screenshots or depict features that do not exist.
 - [ ] Add concise alt text (140 characters or fewer) for each image.
 - [ ] Add the support website and public developer contact email.
 - [ ] Confirm the app title and icon do not imply OpenAI ownership, endorsement, or official status.
