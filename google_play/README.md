@@ -9,7 +9,7 @@ This folder contains the proposed Google Play listing, Data safety guidance, rev
 - Recommended Google Play title: **Voice Mode Launcher**
 - Current in-app label in source: `ChatGPT Voice Launcher` (must be aligned with the approved public title before production)
 - Android application ID: `tw.ericstar.chatgptvoicelauncher`
-- Version: `1.0.0` (`versionCode`: `1`)
+- Next prepared version: `1.0.1` (`versionCode`: `2`); the existing public `v1.0.0` release is the earlier APK build.
 - Minimum Android: 8.0 / API 26
 - Required Google Play target: Android 16 / API 36
 - Default listing language: Traditional Chinese (Taiwan), `zh-TW`
@@ -29,7 +29,7 @@ This folder contains the proposed Google Play listing, Data safety guidance, rev
 - [Data safety declaration and source evidence](data-safety.md)
 - [Google Android Play Policy Insights report](play-policy-insights-report.md)
 - [Play Console submission checklist](play-console-checklist.md)
-- [GitHub Release v1.0.0 description](github-release-v1.0.0.md)
+- [GitHub Release template](github-release-v1.0.0.md)
 - [Graphic assets and screenshot requirements](assets/README.md)
 
 ## Release blockers and decisions
