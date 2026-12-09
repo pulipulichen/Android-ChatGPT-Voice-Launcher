@@ -95,7 +95,7 @@ No microphone permission is declared because this app never records audio. Audio
 
 ## Google Play publication materials
 
-The Google Play listing draft, Data safety evidence, Play Policy Insights result, store graphics, and GitHub Release v1.0.0 description are maintained in [`google_play/`](google_play/README.md). The proposed store listing title is `Voice Mode Launcher`; the in-app label still needs to be aligned before production.
+The Google Play listing draft, Data safety evidence, Play Policy Insights result, store graphics, and GitHub Release template are maintained in [`google_play/`](google_play/README.md). The proposed store listing title is `Voice Mode Launcher`; the in-app label still needs to be aligned before production.
 
 ## Continuous integration and releases
 
