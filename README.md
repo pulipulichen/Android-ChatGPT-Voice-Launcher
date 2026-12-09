@@ -25,8 +25,8 @@ The official ChatGPT app remains responsible for microphone access, audio captur
 Requirements:
 
 - JDK 17 or newer
-- Android SDK Platform 35
-- Android SDK Build-Tools 35.0.0
+- Android SDK Platform 36
+- Android SDK Build-Tools 36.0.0
 
 Build the debug APK:
 
@@ -92,6 +92,10 @@ This app is a launcher/intent bridge, not a replacement ChatGPT client. It relie
 Selecting this app as the system digital assistant does not create an always-listening wake word. Hotword detection is intentionally out of scope. A separate trigger (system gesture, hardware button, or automation app) must send one of the supported intents.
 
 No microphone permission is declared because this app never records audio. Audio capture and microphone permission prompts are handled by the official ChatGPT app.
+
+## Google Play publication materials
+
+The Google Play listing draft, Data safety evidence, Play Policy Insights result, store graphics, and GitHub Release v1.0.0 description are maintained in [`google_play/`](google_play/README.md). The proposed store listing title is `Voice Mode Launcher`; the in-app label still needs to be aligned before production.
 
 ## Continuous integration and releases
 
