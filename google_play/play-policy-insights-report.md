@@ -3,7 +3,7 @@
 - Scan date reported by the Android skill: 2026-12-09
 - Repository: `pulipulichen/Android-ChatGPT-Voice-Launcher`
 - Package: `tw.ericstar.chatgptvoicelauncher`
-- Source revision audited: `ad8e5237cf728523dd48c6753d4ce014a7f4deb7`
+- Source revision audited: `bb315f707b12e988bee67607e89ba43b6cbe7ca9`
 - Result: **Compliant**
 
 ## Findings
