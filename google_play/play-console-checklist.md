@@ -14,7 +14,7 @@
 
 - [ ] Copy the title, short description, and full description from `store-listing.zh-TW.md`.
 - [ ] Category: Tools.
-- [ ] Add the app icon: `assets/app-icon-512.png` (512 × 512 RGBA PNG, 32 KB; within the 1 MB limit).
+- [ ] Add the app icon: `assets/app-icon-512.png` (512 × 512 RGBA PNG, 4 KB; within the 1 MB limit).
 - [ ] Add the feature graphic: `../assets/google_play_feature_cover.png` (1024 × 500 RGB PNG, no alpha); update its headline to match the final listing title.
 - [ ] Capture at least two genuine phone screenshots from the release build. Prefer four portrait screenshots at 1080 × 1920 or higher for stronger listing presentation. Do not create mock screenshots or depict features that do not exist.
 - [ ] Add concise alt text (140 characters or fewer) for each image.
