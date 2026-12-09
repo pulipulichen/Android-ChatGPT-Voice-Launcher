@@ -18,7 +18,7 @@ The forwarding target is the exact Android intent verified on-device:
 - Does not request microphone, accessibility, notification-listener, or network permissions.
 - Does not implement always-on listening or wake-word detection.
 
-The official ChatGPT app remains responsible for microphone access, audio capture, sign-in, and the voice conversation itself.
+The official ChatGPT app remains responsible for microphone access, audio capture, sign-in, and the voice conversation itself. The declared recognition-service endpoint is a no-op compatibility component; it immediately returns an error and never opens the microphone.
 
 ## Build
 
