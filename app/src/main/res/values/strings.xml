@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">ChatGPT Voice Launcher</string>
     <string name="assistant_name">ChatGPT Voice Launcher</string>
+    <string name="eyebrow_label">ANDROID INTENT BRIDGE</string>
     <string name="home_title">直接開啟 ChatGPT 語音</string>
     <string name="home_description">這個 App 只負責接收 Android Intent，並將你帶到官方 ChatGPT App 的語音模式。</string>
     <string name="open_voice_button">開啟 ChatGPT 語音</string>

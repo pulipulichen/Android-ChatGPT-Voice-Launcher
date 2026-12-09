@@ -95,7 +95,7 @@ public class MainActivity extends Activity {
         content.setBackgroundColor(getColor(R.color.surface));
 
         TextView eyebrow = new TextView(this);
-        eyebrow.setText("ANDROID INTENT BRIDGE");
+        eyebrow.setText(R.string.eyebrow_label);
         eyebrow.setTextColor(getColor(R.color.accent));
         eyebrow.setTextSize(12);
         eyebrow.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
