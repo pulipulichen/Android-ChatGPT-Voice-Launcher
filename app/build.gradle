@@ -12,12 +12,12 @@ def hasReleaseSigning = [
 
 android {
     namespace "tw.ericstar.chatgptvoicelauncher"
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
         applicationId "tw.ericstar.chatgptvoicelauncher"
         minSdk 26
-        targetSdk 35
+        targetSdk 36
         versionCode 1
         versionName "1.0.0"
     }
