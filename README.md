@@ -101,7 +101,7 @@ The Google Play listing draft, Data safety evidence, Play Policy Insights result
 
 GitHub Actions runs unit tests, assembles the debug APK, and runs Android lint on pushes to main, pull requests, and manual workflow dispatches.
 
-For trusted branch and version-tag builds, the workflow can decode the repository signing secret and produce a signed Release APK. Pushes to main publish signed build pre-releases; tags matching `v*` publish versioned GitHub Releases. Pull-request builds never receive release-signing secrets.
+For trusted branch and version-tag builds, the workflow can decode the repository signing secret and produce a signed Release APK. Pushes to main publish signed build pre-releases; tags matching `v*` build a signed APK and AAB, then publish both as a versioned GitHub Release. Pull-request builds never receive release-signing secrets.
 
 Configure these repository Actions secrets to enable CI signing:
 
@@ -112,6 +112,6 @@ Configure these repository Actions secrets to enable CI signing:
 
 The keystore and signing properties must never be committed to this repository. If signing secrets are not configured, CI still runs tests and lint but deliberately skips release publication rather than publishing an unsigned APK.
 
-All distributable APKs are published as GitHub Release assets; the workflow does not retain APKs as Actions artifacts.
+All distributable APKs and versioned AABs are published as GitHub Release assets; the workflow does not retain them as Actions artifacts.
 
 Download the APK from [GitHub Releases](https://github.com/pulipulichen/Android-ChatGPT-Voice-Launcher/releases).
