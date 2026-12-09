@@ -23,6 +23,10 @@ Voice Mode Launcher is a lightweight Android intent bridge that forwards support
 - The launcher does not collect, store, or transmit user data.
 - The official ChatGPT app handles the voice session and its associated data under its own privacy policy.
 
+## Privacy policy
+
+https://pulipulichen.github.io/Android-APP-Privacy-Policies/tw.ericstar.chatgptvoicelauncher/index.html
+
 ## Important note
 
 This is an independent third-party utility. It is not affiliated with, sponsored by, or endorsed by OpenAI. ChatGPT is a trademark of OpenAI.
@@ -59,6 +63,10 @@ Voice Mode Launcher 是輕量的 Android Intent 轉接工具，可將 Android �
 - 不錄音，也不實作常駐喚醒詞。
 - 不蒐集、儲存或傳送使用者資料。
 - 語音對話及相關資料由官方 ChatGPT App 依其隱私權政策處理。
+
+## 隱私權政策
+
+https://pulipulichen.github.io/Android-APP-Privacy-Policies/tw.ericstar.chatgptvoicelauncher/index.html
 
 ## 重要聲明
 
