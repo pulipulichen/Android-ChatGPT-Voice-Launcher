@@ -1,6 +1,7 @@
 package tw.ericstar.chatgptvoicelauncher;
 
 import android.content.Intent;
+import android.os.RemoteException;
 import android.speech.RecognitionService;
 import android.speech.SpeechRecognizer;
 
@@ -11,7 +12,11 @@ import android.speech.SpeechRecognizer;
 public class ChatGptRecognitionService extends RecognitionService {
     @Override
     protected void onStartListening(Intent recognizerIntent, Callback listener) {
-        listener.error(SpeechRecognizer.ERROR_RECOGNIZER_BUSY);
+        try {
+            listener.error(SpeechRecognizer.ERROR_RECOGNIZER_BUSY);
+        } catch (RemoteException ignored) {
+            // The caller has already disconnected.
+        }
     }
 
     @Override
