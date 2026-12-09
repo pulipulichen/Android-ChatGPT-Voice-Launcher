@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -37,9 +37,22 @@ jobs:
       - name: Build, test, and lint
         run: ./gradlew --no-daemon clean testDebugUnitTest assembleDebug lintDebug
 
-      - name: Upload debug APK
-        uses: actions/upload-artifact@v4
+      - name: Publish debug APK to GitHub Releases
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
         with:
-          name: chatgpt-voice-launcher-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
+          tag_name: build-${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: Android build #${{ github.run_number }}
+          body: |
+            Automated debug APK build from the main branch.
+
+            Commit: `${{ github.sha }}`
+            Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          prerelease: true
+          make_latest: false
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          files: app/build/outputs/apk/debug/app-debug.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
