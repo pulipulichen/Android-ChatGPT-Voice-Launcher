@@ -448,8 +448,10 @@ public class HomeActivity extends AppCompatActivity {
 
     MaterialTextView text(int label, int appearance) {
         MaterialTextView text = new MaterialTextView(this);
-        int style = com.google.android.material.resources.MaterialAttributes.resolveOrThrow(this, appearance, "HomeActivity");
-        text.setTextAppearance(style);
+        android.util.TypedValue style = new android.util.TypedValue();
+        if (getTheme().resolveAttribute(appearance, style, true)) {
+            text.setTextAppearance(style.resourceId);
+        }
         if (label != 0) {
             text.setText(label);
         }
