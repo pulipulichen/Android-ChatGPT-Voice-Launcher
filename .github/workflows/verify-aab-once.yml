@@ -1,0 +1,29 @@
+name: Verify the 1.1.0 AAB workflow once
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/verify-aab-once.yml]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  dispatch:
+    if: github.repository == 'pulipulichen/Android-ChatGPT-Voice-Launcher'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Dispatch the manual bundle build for the verified APK commit
+        run: |
+          repo="${GITHUB_REPOSITORY}"
+          for attempt in {1..36}; do
+            tagged_commit="$(gh api "repos/$repo/git/ref/tags/build-56" --jq .object.sha 2>/dev/null)" || tagged_commit=""
+            if [[ "$tagged_commit" == cb00ced096ca6614dfb18122324763082aaa27be ]]; then
+              gh workflow run build-aab.yml --repo "$repo" --ref build-56
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The signed APK tag for the expected commit did not appear."
+          exit 1
