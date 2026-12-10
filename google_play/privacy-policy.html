@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Privacy policy for Voice Mode Launcher, an Android intent bridge.">
+<title>Privacy Policy — Voice Mode Launcher</title>
+<style>
+:root { color-scheme: light dark; }
+body { font: 1rem/1.65 system-ui, sans-serif; max-width: 52rem; margin: auto; padding: 1rem; overflow-wrap: anywhere; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: .75rem 0 1.25rem; }
+nav a { text-underline-offset: .18em; }
+section + section { border-top: 1px solid GrayText; margin-top: 2.5rem; padding-top: 1.5rem; }
+h1 { line-height: 1.2; }
+code { overflow-wrap: anywhere; }
+a { color: LinkText; }
+</style>
+</head>
+<body>
+<nav aria-label="Languages">
+<a lang="en" href="#en">English</a>
+<a lang="zh-TW" href="#zh-TW">正體中文</a>
+</nav>
+<main>
+<section lang="en" id="en">
+<h1>Privacy Policy — Voice Mode Launcher</h1>
+<p><strong>Effective date: December 10, 2026</strong></p>
+<p>Developer: Pulipuli Chen (pulipulichen). This policy applies to Voice Mode Launcher, Android application ID <code>tw.ericstar.chatgptvoicelauncher</code>.</p>
+<h2>Overview</h2>
+<p>Voice Mode Launcher opens the Android Activity you choose when you tap Launch or invoke a supported system assistant or automation shortcut. The default target opens <code>https://chatgpt.com/voice</code> in the separately installed ChatGPT app.</p>
+<h2>Information handled by this app</h2>
+<p>The launcher has no user accounts, developer-operated server, advertising, analytics, or crash-reporting service. It does not send data to the developer.</p>
+<p>Launch preferences and the target package, action, optional URI, Activity class, categories, and MIME type are saved on this device. Android uses those settings to open the selected Activity and can pass the URI to that app. Enter only information you intend to share with your chosen app. The installed-app picker queries apps with a visible launcher entry. Its list stays on the device.</p>
+<h2>Audio, microphone, and conversations</h2>
+<p>This app does not request the Android microphone permission, record audio, perform speech recognition, store transcripts, or implement always-on listening or hotword detection. Its compatibility recognition-service endpoint does not start recording; it immediately returns an error. The official ChatGPT app is responsible for sign-in, microphone access, audio capture, speech processing, and the voice conversation. OpenAI handles information processed by its app under its own terms and privacy policy. This launcher does not control that separate app's data practices.</p>
+<h2>Android permissions and system components</h2>
+<p>The reviewed app manifest does not declare runtime or network permissions. In particular, it does not request microphone, camera, location, contacts, storage, Bluetooth, notification, or Internet access. Its voice-interaction services are protected by Android's system-level <code>android.permission.BIND_VOICE_INTERACTION</code> permission so that the Android system can bind to them as part of the assistant flow.</p>
+<p>The app may open Android's default-app settings when you choose to set it as the default digital assistant. Android system settings and the official ChatGPT app operate separately from this launcher.</p>
+<h2>Local storage, retention, and deletion</h2>
+<p>Android app backup is disabled in the manifest, and the backup and device-transfer rules exclude app data. Restore and save the default target to remove your custom target. Clearing this app’s storage or uninstalling it removes all of its saved settings.</p>
+<p>Android and Google Play may process installation, update, security, or device information under their own services and policies. Such platform-level processing is not data collection performed by this app's code.</p>
+<h2>Third-party services and data sharing</h2>
+<p>The launcher uses Material Components and AndroidX for its interface. When you launch the selected app or open an About link, the destination app or website handles any further requests under its own policies.</p>
+<h2>Children's privacy</h2>
+<p>This utility is not designed for or directed at children. Users should follow the age requirements and terms that apply to the official ChatGPT app and the laws in their location.</p>
+<h2>Changes to this policy</h2>
+<p>If the app's data handling changes, this policy will be updated on this page with a revised effective date. The policy describes the reviewed source version and should be rechecked whenever the app adds permissions, SDKs, storage, network requests, or other data-processing behavior.</p>
+<h2>Contact</h2>
+<p>For privacy questions about this app, contact the developer at <a href="mailto:pulipuli.chen@gmail.com">pulipuli.chen@gmail.com</a>.</p>
+</section>
+<section lang="zh-TW" id="zh-TW">
+<h1>隱私權政策｜Voice Mode Launcher</h1>
+<p><strong>生效日期：2026 年 12 月 10 日</strong></p>
+<p>開發者：Pulipuli Chen（pulipulichen）。本政策適用於 Android 應用程式 Voice Mode Launcher，套件名稱為 <code>tw.ericstar.chatgptvoicelauncher</code>。</p>
+<h2>概要</h2>
+<p>Voice Mode Launcher 會在你點選啟動按鈕、呼叫支援的 Android 助理入口或觸發自動化捷徑時，開啟你指定的 Android Activity。預設會透過另外安裝的 ChatGPT App 開啟 <code>https://chatgpt.com/voice</code>。</p>
+<h2>本 App 處理的資訊</h2>
+<p>本 App 不建立使用者帳號，也沒有由開發者營運的伺服器、廣告、分析或當機回報服務。本 App 不會向開發者傳送資料。</p>
+<p>啟動偏好與目標套件、Action、選填的 URI、Activity 類別、Categories 和 MIME 類型會儲存在此裝置。Android 會依這些設定開啟指定的 Activity，並可將 URI 交給該 App。請只填寫你願意交給所選 App 的資料。App 選擇器只會查詢具有可見啟動入口的 App，清單留在裝置上。</p>
+<h2>音訊、麥克風與對話</h2>
+<p>本 App 不要求 Android 麥克風權限、不錄音、不執行語音辨識、不儲存逐字稿，也不實作常駐聆聽或喚醒詞偵測。為相容 Android 語音助理設定而宣告的辨識服務不會開始錄音，而是立即回傳錯誤。登入、麥克風存取、音訊擷取、語音處理與語音對話均由官方 ChatGPT App 負責。OpenAI 會依其自身條款及隱私權政策處理該 App 所處理的資訊；本轉接工具無法控制該獨立 App 的資料處理方式。</p>
+<h2>Android 權限與系統元件</h2>
+<p>經檢查的 App Manifest 沒有宣告執行階段或網路權限，尤其不要求麥克風、相機、位置、聯絡人、儲存空間、藍牙、通知或 Internet 權限。語音助理服務受到 Android 系統層級的 <code>android.permission.BIND_VOICE_INTERACTION</code> 權限保護，讓 Android 系統能在助理流程中繫結這些服務。</p>
+<p>當你選擇將本 App 設為預設數位助理時，本 App 可能開啟 Android 的預設應用程式設定。Android 系統設定及官方 ChatGPT App 均獨立於本轉接工具運作。</p>
+<h2>本機儲存、保存期限與刪除</h2>
+<p>App Manifest 已停用 Android App 備份，備份與裝置移轉規則也排除 App 資料。恢復並儲存預設值即可清除自訂目標。清除本 App 的儲存空間或解除安裝可移除所有已儲存的設定。</p>
+<p>Android 與 Google Play 可能依其自身服務及政策處理安裝、更新、安全性或裝置資訊。這類平台層級處理並非本 App 程式碼所執行的資料蒐集。</p>
+<h2>第三方服務與資料分享</h2>
+<p>本 App 使用 Material Components 和 AndroidX 建構介面。啟動所選的 App 或開啟關於頁面的連結後，後續要求由目的地 App 或網站依其政策處理。</p>
+<h2>兒童隱私</h2>
+<p>本工具並非為兒童設計，也不是以兒童為主要使用對象。使用者應遵守官方 ChatGPT App 適用的年齡要求、服務條款及所在地法律。</p>
+<h2>政策變更</h2>
+<p>如果 App 的資料處理方式有所變更，本頁將更新政策內容及生效日期。本政策描述經檢查的原始碼版本；每當 App 新增權限、SDK、儲存、網路請求或其他資料處理行為時，都應重新檢查本政策。</p>
+<h2>聯絡方式</h2>
+<p>如有本 App 的隱私權問題，請透過 <a href="mailto:pulipuli.chen@gmail.com">pulipuli.chen@gmail.com</a> 聯絡開發者。</p>
+</section>
+</main>
+</body>
+</html>

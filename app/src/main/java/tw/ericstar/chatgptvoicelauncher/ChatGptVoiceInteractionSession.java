@@ -2,11 +2,10 @@ package tw.ericstar.chatgptvoicelauncher;
 
 import android.content.ActivityNotFoundException;
 import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
 import android.service.voice.VoiceInteractionSession;
 
-/** Hands the system assistant invocation directly to the official ChatGPT app. */
+/** Hands a system assistant invocation to the latest saved launch target. */
 public class ChatGptVoiceInteractionSession extends VoiceInteractionSession {
     private final Context context;
 
@@ -19,19 +18,16 @@ public class ChatGptVoiceInteractionSession extends VoiceInteractionSession {
     @Override
     public void onShow(Bundle args, int showFlags) {
         super.onShow(args, showFlags);
-
         try {
-            startAssistantActivity(ChatGptVoiceIntentFactory.createVoiceIntent());
-        } catch (RuntimeException exception) {
-            Intent fallback = new Intent(context, MainActivity.class);
-            fallback.setAction(ChatGptVoiceIntentFactory.ACTION_SHOW_MISSING_APP);
-            try {
-                startAssistantActivity(fallback);
-            } catch (ActivityNotFoundException ignored) {
-                // The system will dismiss the empty assistant session below.
+            LaunchTarget target = new LauncherPreferences(context).target();
+            int error = TargetLauncher.launch(context, target, this::startAssistantActivity);
+            if (error != 0) {
+                startAssistantActivity(HomeActivity.entry(context, false, error));
             }
+        } catch (ActivityNotFoundException | SecurityException | IllegalStateException ignored) {
+            // Android may dismiss the session before a recovery screen can open.
+        } finally {
+            finish();
         }
-
-        finish();
     }
 }

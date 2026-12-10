@@ -1,0 +1,138 @@
+name: Build Release AAB
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag (defaults to v<versionName>)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-aab-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Install Android SDK
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Download bundletool
+        run: |
+          jar="$RUNNER_TEMP/bundletool.jar"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar \
+            --output "$jar"
+          printf '%s  %s\n' a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29 "$jar" | sha256sum --check
+
+      - name: Build and verify signed bundle
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+        run: |
+          for key in SIGNING_KEYSTORE_BASE64 SIGNING_STORE_PASSWORD SIGNING_KEY_PASSWORD SIGNING_KEY_ALIAS; do
+            if [[ -z "${!key}" ]]; then
+              echo "::error::Required signing secret is missing: $key"
+              exit 1
+            fi
+          done
+
+          umask 077
+          signing_dir="$(mktemp -d "$RUNNER_TEMP/aab-signing.XXXXXX")"
+          trap 'rm -rf -- "$signing_dir"' EXIT
+          export SIGNING_KEYSTORE_FILE="$signing_dir/release.keystore"
+          printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$SIGNING_KEYSTORE_FILE"
+          unset SIGNING_KEYSTORE_BASE64
+          ./gradlew --no-daemon :app:bundleRelease
+
+          bundle=app/build/outputs/bundle/release/app-release.aab
+          java -jar "$RUNNER_TEMP/bundletool.jar" validate --bundle="$bundle"
+
+          # Verify the bundle against the expected certificate, including unsigned-entry checks.
+          keytool -exportcert -alias "$SIGNING_KEY_ALIAS" -keystore "$SIGNING_KEYSTORE_FILE" \
+            -storepass:env SIGNING_STORE_PASSWORD -file "$signing_dir/upload.cer"
+          keytool -importcert -noprompt -alias upload -file "$signing_dir/upload.cer" \
+            -keystore "$signing_dir/verification.p12" -storepass public-verification
+          jarsigner -verify -strict -keystore "$signing_dir/verification.p12" \
+            -storepass public-verification "$bundle" upload
+
+      - name: Publish versioned bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_TAG: ${{ inputs.release_tag }}
+        run: |
+          bundle=app/build/outputs/bundle/release/app-release.aab
+          manifest_value() {
+            java -jar "$RUNNER_TEMP/bundletool.jar" dump manifest --bundle="$bundle" --xpath="$1"
+          }
+          package_id="$(manifest_value '/manifest/@package')"
+          version_code="$(manifest_value '/manifest/@android:versionCode')"
+          version_name="$(manifest_value '/manifest/@android:versionName')"
+          if [[ "$package_id" != tw.ericstar.chatgptvoicelauncher || ! "$version_code" =~ ^[1-9][0-9]*$ \
+              || ! "$version_name" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Unexpected package ID or version in the built bundle."
+            exit 1
+          fi
+
+          tag="${REQUESTED_TAG:-v$version_name}"
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9][A-Za-z0-9.-]*)?$ \
+              || ( "$tag" != "v$version_name" && "$tag" != "v$version_name"-* ) ]]; then
+            echo "::error::The release tag must match the built version (for example v$version_name or v$version_name-play)."
+            exit 1
+          fi
+
+          # Query both the tag and the peeled commit for annotated tags.
+          remote_tag="$(git ls-remote origin "refs/tags/$tag" "refs/tags/$tag^{}")"
+          expected_commit="$(git rev-parse HEAD)"
+          tag_commit="$(awk '/\^\{\}$/ { peeled=$1 } NR==1 { direct=$1 }
+            END { print (peeled ? peeled : direct) }' <<< "$remote_tag")"
+          if [[ -n "$tag_commit" && "$tag_commit" != "$expected_commit" ]]; then
+            echo "::error::The requested release tag belongs to a different commit."
+            exit 1
+          fi
+
+          asset="Voice-Mode-Launcher-$version_name-$version_code.aab"
+          cp "$bundle" "$RUNNER_TEMP/$asset"
+          if release="$(gh release view "$tag" --json url,assets)"; then
+            if [[ -z "$tag_commit" ]]; then
+              echo "::error::The existing release does not have a tag pointing to this commit."
+              exit 1
+            fi
+            if ! jq -e --arg name "$asset" '.assets | any(.name == $name and .state == "uploaded")' <<< "$release" > /dev/null; then
+              gh release upload "$tag" "$RUNNER_TEMP/$asset"
+            else
+              echo "A bundle for this version is already attached; retaining the original."
+            fi
+          else
+            tag_options=(--target "$expected_commit")
+            if [[ -n "$tag_commit" ]]; then
+              tag_options=(--verify-tag)
+            fi
+            gh release create "$tag" "$RUNNER_TEMP/$asset" "${tag_options[@]}" \
+              --title "Voice Mode Launcher $tag" \
+              --notes "Signed Android App Bundle for manual upload to Google Play Console." --latest=false
+          fi
+
+          url="$(gh release view "$tag" --json url --jq .url)"
+          {
+            echo "### Signed Android App Bundle"
+            echo "- Application ID: `$package_id`"
+            echo "- Version: `$version_name` (`$version_code`)"
+            echo "- [GitHub Release]($url)"
+          } >> "$GITHUB_STEP_SUMMARY"

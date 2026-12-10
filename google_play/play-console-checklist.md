@@ -3,7 +3,7 @@
 ## 1. Create the app
 
 - [ ] Select default language: Traditional Chinese (Taiwan), `zh-TW`.
-- [ ] App name: `Voice Mode Launcher` (recommended; align the in-app label before production).
+- [ ] App name: `Voice Mode Launcher`.
 - [ ] App or game: App.
 - [ ] Pricing: Paid. Choose the exact price before publication.
 - [ ] Package name: `tw.ericstar.chatgptvoicelauncher` (permanent; do not change after app creation).
@@ -23,7 +23,7 @@
 
 ## 3. App content declarations
 
-- [ ] Privacy policy: enter <https://pulipulichen.github.io/Android-APP-Privacy-Policies/tw.ericstar.chatgptvoicelauncher/index.html> after confirming it loads without login.
+- [ ] Privacy policy: enter <https://pages.pulipuli.info/tw.ericstar.chatgptvoicelauncher/> after confirming it loads without login.
 - [ ] Ads: No.
 - [ ] App access: no login or reviewer credentials required for the launcher itself. Explain that the separate ChatGPT app may require its own sign-in.
 - [ ] Target audience: not designed for children under 13; choose only age groups appropriate to the intended 13+ audience.
@@ -50,9 +50,9 @@
 
 ## 6. Next release metadata
 
-- Version name: `1.0.1`
-- Version code: `2`
-- GitHub tag: `v1.0.1`
-- GitHub Release title: `Voice Mode Launcher v1.0.1`
-- GitHub public assets: signed release APK, signed AAB for Play Console, and SHA-256 checksums.
+- Version name: `1.1.0`
+- Version code: `3`
+- GitHub tag: `v1.1.0`
+- GitHub Release title: `Voice Mode Launcher v1.1.0`
+- GitHub public assets: signed APK and its SHA-256 checksum from Android Build; signed AAB from Build Release AAB.
 - Play Console upload: signed AAB.

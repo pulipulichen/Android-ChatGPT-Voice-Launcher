@@ -1,7 +1,5 @@
 # Google Play 商店資訊（繁體中文／台灣）
 
-> 建議商店名稱採用中性名稱 `Voice Mode Launcher`，避免將 ChatGPT 或 GPT 放在 App 標題中。正式上架前，應將 App 內顯示名稱同步調整。以下文案明確說明相容對象，並聲明本 App 與 OpenAI 沒有隸屬或背書關係。
-
 ## App 名稱
 
 **Voice Mode Launcher**
@@ -11,13 +9,13 @@
 
 ## 簡短說明
 
-透過 Android 助理、語音指令與捷徑，開啟官方 ChatGPT App 語音模式
+透過 Android 助理與捷徑啟動指定 App，預設開啟 ChatGPT 語音模式
 
 - 字元上限：80
 
 ## 完整說明
 
-Voice Mode Launcher 是一款輕量的 Android Intent 轉接工具，讓你從 Android 數位助理入口、語音指令或自訂捷徑，直接開啟已安裝的官方 ChatGPT App 語音模式。
+Voice Mode Launcher 是一款輕量的 Android Intent 轉接工具，讓你從 Android 數位助理入口、語音指令或自訂捷徑，開啟使用者設定的 App。預設會啟動 ChatGPT 語音模式。
 
 **主要功能**
 
@@ -25,7 +23,7 @@ Voice Mode Launcher 是一款輕量的 Android Intent 轉接工具，讓你從 A
 - 可設定為 Android 的預設數位助理。
 - 提供自動化工具可呼叫的自訂 Intent：`tw.ericstar.chatgptvoicelauncher.OPEN_VOICE`。
 - 提供 `chatgptvoice://open` Deep Link。
-- 將固定的 `https://chatgpt.com/voice` 網址交給官方 ChatGPT App 開啟。
+- 可設定及測試目標 App、Intent Action、URI、Activity 類別、Categories 與 MIME 類型。
 
 **隱私與權限**
 
@@ -33,11 +31,11 @@ Voice Mode Launcher 是一款輕量的 Android Intent 轉接工具，讓你從 A
 - 不使用 Accessibility Service，不常駐監聽，也不偵測喚醒詞。
 - 不自行錄音、辨識語音或保存對話。
 - 不含廣告、分析追蹤或開發者後端。
-- 不收集或傳送個人資料。
+- 啟動設定儲存在裝置上。啟動時，所選的 App 會收到你設定的 Intent 資料。開發者不接收這些資料。
 
 **使用前須知**
 
-- 必須先安裝官方 ChatGPT App。
+- 使用預設的 ChatGPT 語音模式時，請先安裝官方 ChatGPT App。
 - 登入、麥克風存取、語音處理與對話由官方 ChatGPT App 負責，並依其帳號資格、地區、服務可用性及使用條款為準。
 - 本工具不提供 ChatGPT 服務，也不繞過官方登入、方案或使用限制。
 - 設定為預設數位助理後，系統助理手勢或硬體按鍵可啟動本工具；這不代表啟用常駐喚醒詞。
@@ -46,7 +44,6 @@ Voice Mode Launcher 是一款輕量的 Android Intent 轉接工具，讓你從 A
 **系統需求**
 
 - Android 8.0（API 26）或更新版本。
-- 需另行安裝官方 ChatGPT App。
 
 **第三方關係聲明**
 
@@ -62,4 +59,4 @@ Voice Mode Launcher 是由獨立開發者提供的第三方工具，與 OpenAI �
 - 聯絡電子郵件：`pulipuli.chen@gmail.com`
 - 支援網站：<https://github.com/pulipulichen/Android-ChatGPT-Voice-Launcher/issues>
 - 網站：<https://github.com/pulipulichen/Android-ChatGPT-Voice-Launcher>
-- 隱私權政策：<https://pulipulichen.github.io/Android-APP-Privacy-Policies/tw.ericstar.chatgptvoicelauncher/index.html>
+- 隱私權政策：<https://pages.pulipuli.info/tw.ericstar.chatgptvoicelauncher/>

@@ -25,7 +25,7 @@ Voice Mode Launcher is a lightweight Android intent bridge that forwards support
 
 ## Privacy policy
 
-https://pulipulichen.github.io/Android-APP-Privacy-Policies/tw.ericstar.chatgptvoicelauncher/index.html
+https://pages.pulipuli.info/tw.ericstar.chatgptvoicelauncher/
 
 ## Important note
 
@@ -34,7 +34,7 @@ This is an independent third-party utility. It is not affiliated with, sponsored
 ## Downloads
 
 - `app-release.apk` — signed Android package for direct installation.
-- `app-release.aab` — signed Android App Bundle for Google Play Console upload; it is not for direct installation.
+- `Voice-Mode-Launcher-<versionName>-<versionCode>.aab` — signed Android App Bundle for Google Play Console upload; it is not for direct installation.
 - `SHA256SUMS.txt` — SHA-256 checksums for both release files.
 
 ---
@@ -66,7 +66,7 @@ Voice Mode Launcher 是輕量的 Android Intent 轉接工具，可將 Android �
 
 ## 隱私權政策
 
-https://pulipulichen.github.io/Android-APP-Privacy-Policies/tw.ericstar.chatgptvoicelauncher/index.html
+https://pages.pulipuli.info/tw.ericstar.chatgptvoicelauncher/
 
 ## 重要聲明
 
@@ -75,5 +75,5 @@ https://pulipulichen.github.io/Android-APP-Privacy-Policies/tw.ericstar.chatgptv
 ## 下載檔案
 
 - `app-release.apk`：已簽署的 Android 安裝套件。
-- `app-release.aab`：供 Google Play Console 上傳的已簽署 Android App Bundle，不能直接安裝。
+- `Voice-Mode-Launcher-<versionName>-<versionCode>.aab`：供 Google Play Console 上傳的已簽署 Android App Bundle，不能直接安裝。
 - `SHA256SUMS.txt`：兩個發布檔案的 SHA-256 校驗值。
